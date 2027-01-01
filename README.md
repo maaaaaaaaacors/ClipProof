@@ -22,7 +22,7 @@
 <table>
 <tr>
 <td align="center" width="25%"><h3>0 pip deps</h3>Python 3.9+ &amp; FFmpeg<br><sub>Optional Pillow adds crisp timestamps</sub></td>
-<td align="center" width="25%"><h3>3 Presets</h3>Reels · TikTok · YouTube<br><sub>Or pass custom JSON QA rules</sub></td>
+<td align="center" width="25%"><h3>5 Presets</h3>Reels · TikTok · YouTube · Shorts · LinkedIn<br><sub>Or pass custom JSON QA rules</sub></td>
 <td align="center" width="25%"><h3>-14.0 LUFS</h3>2-pass EBU R128<br><sub>True Peak &lt;= -1.0 dBTP + clean metadata</sub></td>
 <td align="center" width="25%"><h3>4 Skills</h3>installed in 1 command<br><sub>Claude Code · Codex · <code>.agents/skills</code></sub></td>
 </tr>
@@ -230,6 +230,8 @@ clipproof gate final.mp4 --preset reels-9x16
 | `reels-9x16` | `1080×1920` | `29–61` | `3–90s` | `-14.0 ± 2.5 LUFS` | `<= -1.0 dBTP` | `<= 0.4s` |
 | `tiktok-9x16` | `1080×1920` | `29–61` | `5–180s` | `-14.0 ± 2.5 LUFS` | `<= -1.0 dBTP` | `<= 0.4s` |
 | `youtube-16x9` | `1920×1080` | `23.5–61` | `5–7200s` | `-14.0 ± 2.5 LUFS` | `<= -1.0 dBTP` | `<= 0.8s` |
+| `youtube-shorts-9x16` | `1080×1920` | `29–61` | `3–60s` | `-14.0 ± 2.5 LUFS` | `<= -1.0 dBTP` | `<= 0.4s` |
+| `linkedin-16x9` | `1920×1080` | `23.5–61` | `5–7200s` | `-14.0 ± 2.5 LUFS` | `<= -1.0 dBTP` | `<= 0.8s` |
 
 Override any threshold with `--rules custom_rules.json`.
 

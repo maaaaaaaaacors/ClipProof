@@ -65,6 +65,10 @@ PRESETS: dict[str, dict[str, Any]] = {
     },
 }
 
+# Start from the corresponding existing aspect-ratio policies.
+PRESETS["youtube-shorts-9x16"] = {**PRESETS["reels-9x16"], "max_duration_s": 60.0}
+PRESETS["linkedin-16x9"] = {**PRESETS["youtube-16x9"]}
+
 INT_KEYS = {"width", "height"}
 FLOAT_KEYS = {
     "min_fps", "max_fps", "min_duration_s", "max_duration_s",

@@ -26,6 +26,22 @@ def _make_clip(path: Path, width: int, height: int, fps: int, dur_s: float, colo
 
 @unittest.skipUnless(HAS_FFMPEG, "ffmpeg/ffprobe required")
 class TestInspectAndGate(unittest.TestCase):
+    def test_new_platform_presets_accept_matching_clips_and_reject_wrong_dimensions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for preset, width, height, duration in (
+                ("youtube-shorts-9x16", 1080, 1920, 4.0),
+                ("linkedin-16x9", 1920, 1080, 5.0),
+            ):
+                with self.subTest(preset=preset):
+                    clip = Path(tmp) / f"{preset}.mp4"
+                    _make_clip(clip, width, height, 30, duration, "testsrc", 2.2)
+                    code, report = evaluate_gate(clip, load_rules(preset=preset))
+                    self.assertEqual(code, 0, report)
+                    other = "linkedin-16x9" if width < height else "youtube-shorts-9x16"
+                    code, report = evaluate_gate(clip, load_rules(preset=other))
+                    self.assertEqual(code, 1, report)
+                    self.assertTrue(any(f["check"] == "width" for f in report["failures"]))
+
     def test_broken_clip_blocked_by_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bad = Path(tmp) / "bad.mp4"
