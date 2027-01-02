@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clipproof"
-version = "0.2.1"
+version = "0.2.2"
 description = "Offline video QA gate, dense timestamped contact sheets, and 2-pass -14 LUFS mastering + 4 Agent Skills for AI coding & video agents."
 readme = "README.md"
 license = { text = "MIT" }
